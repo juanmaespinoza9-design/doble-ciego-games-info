@@ -65,7 +65,7 @@
   #juegos .cierre { margin-top: var(--s-6); }
   #marca .frame { --ratio: 56.25%; }
   #marca { --mo-gap: 18px; }
-  #juegos .card > .panel, #jugado .panel, #precio .panel, #contacto figure.panel { height: auto; min-height: 0; flex: none; aspect-ratio: 16 / 9; }
+  #juegos .card > .panel, #jugado .panel, #incluye .panel, #contacto figure.panel { height: auto; min-height: 0; flex: none; aspect-ratio: 16 / 9; }
   #juegos .g-bot .card > .panel { aspect-ratio: 4 / 3; }
   #jugado .panel { aspect-ratio: 1152 / 682; }
   #jugado .grid { margin-top: var(--s-6); }
@@ -91,7 +91,7 @@
     #video .frame { --ratio: 80%; }
     #marca .frame { --ratio: 42%; }
     #pasos .frame { --ratio: 50%; }
-    #precio .panel { aspect-ratio: 2 / 1; }
+    #incluye .panel { aspect-ratio: 2 / 1; }
     #contacto .grid > * { grid-column: span 6; }
     #contacto .form { grid-template-columns: minmax(0, 1fr); }
     #contacto .form-card { padding: var(--s-5); }
@@ -143,6 +143,7 @@
       <div class="nav__item"><a class="nav__link" href="#juegos">Juegos</a></div>
       <div class="nav__item"><a class="nav__link" href="#marca">Marca</a></div>
       <div class="nav__item"><a class="nav__link" href="#pasos">Pasos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#incluye">Incluye</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#contacto">Pedir una propuesta</a>
@@ -267,6 +268,25 @@
     </div>
   </section>
 
+  <!-- 7. QUÉ INCLUYE (sin monto, por decisión del cliente del 2026-12-10) -->
+  <section class="section" id="incluye" aria-labelledby="incluye-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="incluye-h">Qué incluye</h2></div>
+      <div class="grid">
+        <div class="span-6">
+          <ul class="rows">
+            <li><span class="rows__name">Los cinco juegos</span></li>
+            <li><span class="rows__name">Logo y colores a medida</span></li>
+            <li><span class="rows__name">Preguntas de la base o propias</span></li>
+            <li><span class="rows__name">Hoja del moderador</span></li>
+            <li><span class="rows__name">Acceso durante un mes</span></li>
+          </ul>
+        </div>
+        <figure class="panel span-6"><img class="frame__img" src="img/menu-1280.jpg" srcset="img/menu-400.jpg 400w, img/menu-800.jpg 800w, img/menu-1280.jpg 1280w" sizes="(max-width: 639px) 90vw, (max-width: 1023px) 92vw, 45vw" width="1280" height="720" alt="Menú del juego con las tarjetas de los cinco juegos y el marcador de los equipos" loading="lazy" data-source="client" data-subject="captura del menú de juegos"></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- 8. CONTACTO: el formulario se envía por Web3Forms al correo del cliente -->
   <section class="section" id="contacto" aria-labelledby="contacto-h" style="--hm: 2">
     <div class="wrap">
@@ -319,7 +339,7 @@
         <div class="span-6 stack-5">
           <a class="footer__mark" href="#top" aria-label="Doble Ciego Games, inicio"><span class="dc-box">Doble Ciego</span>&nbsp;<span class="dc-games">Games</span></a>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Página</h3><ul><li><a href="#video">Video</a></li><li><a href="#juegos">Juegos</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Página</h3><ul><li><a href="#video">Video</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#incluye">Qué incluye</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Contacto</h3><ul><li><a href="#contacto">Formulario</a></li><li><a href="mailto:dr.juan.manuel.espinoza@gmail.com">Correo</a></li></ul></div>
       </div>
       <div class="footer__legal">
