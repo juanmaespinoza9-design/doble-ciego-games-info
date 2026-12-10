@@ -27,7 +27,7 @@
     }
     const polvo = Array.from({ length: chico ? 30 : 60 }, () => ({ x: Math.random(), y: Math.random(), v: 0.00025 + Math.random() * 0.0007, s: 0.6 + Math.random() * 2, f: Math.random() * 6.28, a: Math.random() < 0.25 }));
 
-    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R0 = 1, ancho = true;
+    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R0 = 1, ancho = true, pieY = 0, pieAmp = 0;
     const medir = () => {
       dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = media.clientWidth; H = media.clientHeight;
@@ -35,8 +35,9 @@
       ancho = W >= 900;
       const libre = ancho ? H : Math.max(120, H - (over ? over.offsetHeight : 0));
       cx = ancho ? W * 0.71 : W * 0.5;
-      cy = ancho ? H * 0.45 : libre * 0.52;
-      R0 = ancho ? Math.min(W * 0.19, H * 0.3) : Math.min(W * 0.3, libre * 0.36);
+      cy = ancho ? H * 0.45 : libre * 0.5;
+      R0 = ancho ? Math.min(W * 0.19, H * 0.3) : Math.min(W * 0.36, libre * 0.38);
+      pieY = ancho ? H * 0.9 : libre * 1.02; pieAmp = ancho ? H * 0.11 : libre * 0.1;
     };
     const g = (p, m, s) => Math.exp(-((p - m) * (p - m)) / (s * s));
     const latido = p => g(p, 0.12, 0.05) + 0.55 * g(p, 0.36, 0.07);
@@ -59,7 +60,7 @@
         x.beginPath(); x.arc((q.x + 0.012 * Math.sin(t * 0.4 + q.f)) * W, q.y * H, q.s, 0, 6.283); x.fill();
       }
       /* trazo de electrocardiograma al pie */
-      const by = H * 0.9, amp = H * 0.11, cur = ((t / (per * 4)) % 1) * W; x.lineCap = 'round';
+      const by = pieY, amp = pieAmp, cur = ((t / (per * 4)) % 1) * W; x.lineCap = 'round';
       for (let px = 0; px < W; px += 5) {
         const dd = ((cur - px) + W) % W, al = Math.max(0, 1 - dd / (W * 0.8)) * 0.9; if (al <= 0.01) continue;
         const y0 = by - onda(((px / W) * 4) % 1) * amp, y1 = by - onda((((px + 5) / W) * 4) % 1) * amp;

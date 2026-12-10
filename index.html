@@ -97,16 +97,33 @@
     #contacto .form-card { padding: var(--s-5); }
   }
   @media (min-width: 640px) and (max-width: 799px) { #video .frame { --ratio: 92%; } }
+  /* TELÉFONO: cada sección mide lo que mide su contenido (no una o dos pantallas justas), con un espacio parejo.
+     Decisión del cliente del 2026-12-09: la regla de «una sección por pantalla» dejaba huecos en el teléfono. */
   @media (max-width: 639px) {
-    /* teléfono: cada juego es una fila, la captura a la izquierda y el texto al lado */
-    #juegos .card.card--open { display: grid; grid-template-columns: 46% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-4); align-items: start; grid-column: 1 / -1; }
-    #juegos .card.card--open > .panel { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
-    #juegos .card.card--open > :is(h3, p) { grid-column: 2; }
-    #marca .frame { --ratio: 48%; }
-    #video .frame { --ratio: 110%; }
-    #video { display: flex; flex-direction: column; justify-content: center; }
-    #pasos { --hm: 2; } #pasos .frame { --ratio: 125%; }
-    #contacto .form-card { padding: var(--s-5); }
+    main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0; padding-block: 52px; scroll-margin-top: 28px; }
+    footer.closing { padding-bottom: calc(40px + var(--bar)); }
+    footer.closing > .wrap { row-gap: 64px; }
+    #juegos.g2 > .wrap { display: flex; flex-direction: column; row-gap: var(--s-7); }
+    #juegos.g2 > .wrap > :last-child { margin-block: 0; }
+    /* portada: el corazón grande y el texto sobre la imagen, sin recuadro */
+    .hero--film .hero__over { padding: var(--s-5) var(--s-4) var(--s-6); background: linear-gradient(transparent, rgb(4 10 23 / .82) 38%); }
+    .hero--film .hero__over > :first-child { padding: 0; background: none; color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); }
+    .hero--film .hero__over .hero__lead { color: var(--p-muted); }
+    /* video en su proporción, sin franjas */
+    #video .frame { --ratio: 56.25%; }
+    /* juegos: cada clip a todo el ancho, con el nombre y el texto debajo; el disco de pausa solo en el que corre */
+    #juegos .grid { row-gap: var(--s-7); }
+    #juegos .card.card--open { grid-column: 1 / -1; }
+    #juegos .card.card--open > .panel { order: -1; margin: 0 0 var(--s-4); }
+    #juegos .card > p { flex: none; }
+    #juegos .panel:not(.is-playing) > .loop-pause { display: none; }
+    #juegos .cierre { margin-top: var(--s-7); }
+    /* la hoja del moderador entera */
+    #pasos .frame { --ratio: 0px; aspect-ratio: 1256 / 1097; margin-top: var(--s-5); }
+    /* contacto: primero el formulario; la barra fija se esconde al llegar */
+    #contacto .form-card { order: -1; padding: var(--s-5); }
+    #contacto .grid { row-gap: var(--s-7); }
+    .actionbar.en-contacto { transform: translateY(100%); visibility: hidden; }
   }
 </style>
 </head>
@@ -235,7 +252,7 @@
             <li><span class="rows__name"><span class="step-num">4</span></span><p>El día del evento lo proyectás y lo modera alguien de tu equipo.</p></li>
           </ol>
         </div>
-        <figure class="frame frame--photo frame--split span-6"><img class="frame__img" src="img/hoja-moderador.jpg" srcset="img/hoja-moderador-400.jpg 400w, img/hoja-moderador-800.jpg 800w, img/hoja-moderador.jpg 1256w" sizes="(max-width: 639px) 130vw, (max-width: 1023px) 92vw, 45vw" width="1256" height="1097" alt="Hoja del moderador: cada pregunta con su respuesta, las variantes aceptadas, la fuente y un comentario" loading="lazy" data-source="client" data-subject="hoja del moderador"></figure>
+        <figure class="frame frame--photo frame--split span-6"><img class="frame__img" src="img/hoja-moderador.jpg" srcset="img/hoja-moderador-400.jpg 400w, img/hoja-moderador-800.jpg 800w, img/hoja-moderador.jpg 1256w" sizes="(max-width: 1023px) 92vw, 45vw" width="1256" height="1097" alt="Hoja del moderador: cada pregunta con su respuesta, las variantes aceptadas, la fuente y un comentario" loading="lazy" data-source="client" data-subject="hoja del moderador"></figure>
       </div>
     </div>
   </section>
@@ -348,11 +365,12 @@
   const SIGUE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
   const vis = new Set(), btns = [];
   let held = false, cur = null;
-  const play = v => { if (cur && cur !== v) cur.pause(); cur = v; v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); };
+  const marca = () => vids.forEach(v => v.parentElement.classList.toggle('is-playing', v === cur));
+  const play = v => { if (cur && cur !== v) cur.pause(); cur = v; marca(); v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); };
   const next = () => {
     if (held) return;
     const list = vids.filter(v => vis.has(v));
-    if (!list.length) { if (cur) cur.pause(); cur = null; return; }
+    if (!list.length) { if (cur) cur.pause(); cur = null; marca(); return; }
     play(list[(list.indexOf(cur) + 1) % list.length]);
   };
   const show = () => btns.forEach(b => { const l = held ? 'Reproducir los clips' : 'Pausar los clips'; b.innerHTML = held ? SIGUE : PAUSA; b.setAttribute('aria-label', l); b.title = l; b.setAttribute('aria-pressed', String(held)); });
@@ -368,11 +386,16 @@
   show();
   const io = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
-    if (cur && !vis.has(cur)) { cur.pause(); cur = null; }
+    if (cur && !vis.has(cur)) { cur.pause(); cur = null; marca(); }
     if (!held && (!cur || cur.paused || cur.ended)) next();
   }, { threshold: 0.6 });
   vids.forEach(v => io.observe(v));
 })();
+</script>
+<script>
+/* teléfono: la barra fija «Pedir una propuesta» se esconde mientras el formulario está en pantalla */
+(() => { const bar = document.querySelector('.actionbar'), f = document.querySelector('#contacto .form-card');
+  if (bar && f && 'IntersectionObserver' in window) new IntersectionObserver(es => bar.classList.toggle('en-contacto', es[0].isIntersecting)).observe(f); })();
 </script>
 <script src="corazon.js" defer></script>
 <script type="module" src="assets/system.js"></script>
