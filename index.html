@@ -79,6 +79,28 @@
   .mail { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   #video video:focus-visible { outline-color: var(--p-ink); }
   #contacto .form-card { background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); padding: var(--s-7); }
+  /* PARA LABORATORIOS: el título y dos notas arriba; debajo, la portada grande y dos capturas apiladas a su derecha */
+  #laboratorios .lab-top { margin-bottom: var(--head-gap); row-gap: var(--s-5); align-items: end; }
+  #laboratorios .lab-top .section-head { margin-bottom: 0; }
+  #laboratorios .lab-notas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
+  #laboratorios .lab-notas h3 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; margin-bottom: var(--s-2); }
+  #laboratorios .frame { --ratio: 56.25%; }
+  /* la separación entre las dos capturas chicas es la que hace que juntas midan lo mismo que la portada */
+  #laboratorios .lab-pila { display: grid; gap: calc(var(--gutter) * 9 / 16); align-content: start; }
+  /* PREGUNTAS CON RESPALDO: la pantalla de edición a la izquierda y las tres afirmaciones a la derecha */
+  #respaldo .frame { --ratio: 80%; border: 1px solid var(--line); }
+  #respaldo .rows > li > p { font-size: var(--t-lead); line-height: 1.5; }
+  /* escritorio: las capturas de las dos secciones se achican en pantallas bajas para no pisar la sección siguiente */
+  @media (min-width: 1280px) {
+    #laboratorios .lab-caja { flex: 1 1 0; min-height: 0; container-type: size; }
+    #laboratorios .lab-mosaico { width: min(100%, calc(100cqh * 2.68)); margin-inline: auto; }
+    #respaldo .frame { width: min(100%, calc((100svh - 310px) * 1.25)); }
+  }
+  @media (max-width: 1023px) {
+    #laboratorios .lab-pila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
+    #respaldo .frame { order: 2; margin-top: var(--s-5); }
+    #preguntas .faq + .faq { margin-top: var(--s-5); }
+  }
   /* tableta: los juegos entran los cinco en una pantalla; las demás secciones se ajustan a la suya */
   @media (min-width: 640px) and (max-width: 1279px) { #juegos .g-top > .card { grid-column: span 6; } #juegos .g-bot > .card { grid-column: span 4; } }
   @media (min-width: 640px) and (max-width: 1023px) {
@@ -120,6 +142,7 @@
     #juegos .cierre { margin-top: var(--s-7); }
     /* la hoja del moderador entera */
     #pasos .frame { --ratio: 0px; aspect-ratio: 1256 / 1097; margin-top: var(--s-5); }
+    #laboratorios .lab-notas { grid-template-columns: minmax(0, 1fr); }
     /* contacto: primero el formulario; la barra fija se esconde al llegar */
     #contacto .form-card { order: -1; padding: var(--s-5); }
     #contacto .grid { row-gap: var(--s-7); }
@@ -142,6 +165,7 @@
       <div class="nav__item"><a class="nav__link" href="#video">Video</a></div>
       <div class="nav__item"><a class="nav__link" href="#juegos">Juegos</a></div>
       <div class="nav__item"><a class="nav__link" href="#marca">Marca</a></div>
+      <div class="nav__item"><a class="nav__link" href="#laboratorios">Laboratorios</a></div>
       <div class="nav__item"><a class="nav__link" href="#pasos">Pasos</a></div>
       <div class="nav__item"><a class="nav__link" href="#incluye">Incluye</a></div>
     </nav>
@@ -239,6 +263,48 @@
     </div>
   </section>
 
+  <!-- PARA LABORATORIOS (agregada el 2026-12-17): las capturas son de un evento de muestra con un auspiciante ficticio, «Laboratorio Ejemplo» -->
+  <section class="section" id="laboratorios" aria-labelledby="laboratorios-h">
+    <div class="wrap">
+      <div class="grid lab-top">
+        <div class="section-head span-5">
+          <h2 id="laboratorios-h">Para laboratorios</h2>
+          <p>Una actividad con tu marca para el evento que auspiciás.</p>
+        </div>
+        <div class="span-7 lab-notas">
+          <div><h3>Tu marca en pantalla</h3><p>El logo del laboratorio va en la portada y en la barra superior de todos los juegos, hasta el podio.</p></div>
+          <div><h3>Dónde se usa</h3><p>Un simposio dentro de un congreso, un encuentro con médicos especialistas o una actividad en el stand.</p></div>
+        </div>
+      </div>
+      <div class="lab-caja">
+        <div class="grid lab-mosaico">
+          <figure class="frame frame--photo span-8"><img class="frame__img" src="img/lab-portada-1280.jpg" srcset="img/lab-portada-400.jpg 400w, img/lab-portada-800.jpg 800w, img/lab-portada-1280.jpg 1280w" sizes="(max-width: 1023px) 92vw, 60vw" width="1280" height="720" alt="Portada del juego con el logo de un laboratorio de ejemplo, el nombre del evento y los cuatro equipos" loading="lazy" data-source="client" data-subject="portada del juego con un auspiciante de ejemplo"></figure>
+          <div class="span-4 lab-pila">
+            <figure class="frame frame--photo"><img class="frame__img" src="img/lab-tablero-800.jpg" srcset="img/lab-tablero-400.jpg 400w, img/lab-tablero-800.jpg 800w, img/lab-tablero-1280.jpg 1280w" sizes="(max-width: 1023px) 45vw, 30vw" width="800" height="450" alt="El Tablero con el logo del laboratorio de ejemplo en la barra superior y el marcador de los equipos" loading="lazy" data-source="client" data-subject="El Tablero con un auspiciante de ejemplo"></figure>
+            <figure class="frame frame--photo"><img class="frame__img" src="img/lab-podio-800.jpg" srcset="img/lab-podio-400.jpg 400w, img/lab-podio-800.jpg 800w, img/lab-podio-1280.jpg 1280w" sizes="(max-width: 1023px) 45vw, 30vw" width="800" height="450" alt="Podio final con el logo del laboratorio de ejemplo en la barra superior" loading="lazy" data-source="client" data-subject="podio con un auspiciante de ejemplo"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS CON RESPALDO (agregada el 2026-12-17). Solo El Tablero y Cinco Pistas llevan fuente y comentario: no extenderlo a los otros juegos -->
+  <section class="section" id="respaldo" aria-labelledby="respaldo-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="respaldo-h">Preguntas con respaldo</h2></div>
+      <div class="grid">
+        <figure class="frame frame--photo span-6"><img class="frame__img" src="img/editor-1280.jpg" srcset="img/editor-400.jpg 400w, img/editor-800.jpg 800w, img/editor-1280.jpg 1280w" sizes="(max-width: 1023px) 92vw, 45vw" width="1280" height="1024" alt="Pantalla para editar preguntas: una pregunta de El Tablero con su respuesta, la fuente y el comentario para el moderador" loading="lazy" data-source="client" data-subject="pantalla de edición de preguntas"></figure>
+        <div class="span-6">
+          <ul class="rows">
+            <li><p>Las preguntas de El Tablero y de Cinco Pistas llevan su fuente y un comentario, que figuran en la hoja del moderador.</p></li>
+            <li><p>Tu área médica puede revisar todas las preguntas antes del evento.</p></li>
+            <li><p>Desde el mismo juego se cambian, agregan o quitan preguntas, y se cargan las propias. Las que carga el cliente quedan identificadas en la hoja del moderador.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. CÓMO FUNCIONA -->
   <section class="section" id="pasos" aria-labelledby="pasos-h">
     <div class="wrap">
@@ -283,6 +349,25 @@
           </ul>
         </div>
         <figure class="panel span-6"><img class="frame__img" src="img/menu-1280.jpg" srcset="img/menu-400.jpg 400w, img/menu-800.jpg 800w, img/menu-1280.jpg 1280w" sizes="(max-width: 639px) 90vw, (max-width: 1023px) 92vw, 45vw" width="1280" height="720" alt="Menú del juego con las tarjetas de los cinco juegos y el marcador de los equipos" loading="lazy" data-source="client" data-subject="captura del menú de juegos"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES (agregada el 2026-12-17). Datos verificados contra el motor: de dos a cuatro equipos; el enlace necesita conexión para abrirse -->
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="preguntas-h">Preguntas frecuentes</h2></div>
+      <div class="grid">
+        <div class="faq span-6">
+          <div class="faq__item"><h3>¿Cuánto dura?</h3><p>El Tablero lleva unos 40 minutos y cada uno de los otros juegos, alrededor de&nbsp;20. La duración total depende de cuántos juegos se elijan.</p></div>
+          <div class="faq__item"><h3>¿Cuántos equipos juegan?</h3><p>Viene armado para cuatro. También se juega con dos o con tres.</p></div>
+          <div class="faq__item"><h3>¿Qué hace falta en la sala?</h3><p>Una computadora conectada a un proyector.</p></div>
+        </div>
+        <div class="faq span-6">
+          <div class="faq__item"><h3>¿Necesita internet?</h3><p>Para abrir el enlace, sí. Una vez abierto, el juego no usa la conexión.</p></div>
+          <div class="faq__item"><h3>¿Quién modera?</h3><p>Alguien de tu equipo, con la hoja del moderador, que trae cada respuesta. Antes del evento hacemos una videollamada con quien lo vaya a presentar para repasar el juego. Si preferís que lo presentemos nosotros, se coordina al pedir la propuesta.</p></div>
+          <div class="faq__item"><h3>¿Es solo de cardiología?</h3><p>Nuestra base es de cardiología, pero el juego admite preguntas de cualquier especialidad o tema de interés.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -339,7 +424,7 @@
         <div class="span-6 stack-5">
           <a class="footer__mark" href="#top" aria-label="Doble Ciego Games, inicio"><span class="dc-box">Doble Ciego</span>&nbsp;<span class="dc-games">Games</span></a>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Página</h3><ul><li><a href="#video">Video</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#incluye">Qué incluye</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Página</h3><ul><li><a href="#video">Video</a></li><li><a href="#juegos">Juegos</a></li><li><a href="#laboratorios">Laboratorios</a></li><li><a href="#incluye">Qué incluye</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Contacto</h3><ul><li><a href="#contacto">Formulario</a></li><li><a href="mailto:dr.juan.manuel.espinoza@gmail.com">Correo</a></li></ul></div>
       </div>
       <div class="footer__legal">
