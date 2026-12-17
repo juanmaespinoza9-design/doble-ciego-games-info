@@ -95,6 +95,21 @@
     #laboratorios .lab-caja { flex: 1 1 0; min-height: 0; container-type: size; }
     #laboratorios .lab-mosaico { width: min(100%, calc(100cqh * 2.68)); margin-inline: auto; }
     #respaldo .frame { width: min(100%, calc((100svh - 310px) * 1.25)); }
+    /* lo mismo en «Con el logo de…», «Cómo funciona» y «Ya se jugó»: el bloque de las imágenes ocupa lo que la pantalla
+       deja debajo del título y cada imagen se ajusta a ese alto (100cqh), sin cambiar de proporción */
+    :is(#marca, #pasos, #jugado) .grid { flex: 1 1 0; min-height: 0; container-type: size; align-content: start; align-items: start; }
+    #marca .frame { width: min(100%, calc(100cqh * 16 / 9)); }
+    #pasos .frame { width: min(100%, calc(100cqh * 1.25)); justify-self: end; }
+    #jugado .panel { width: min(100%, calc(100cqh * 1152 / 682)); justify-self: end; }
+  }
+  /* en ventanas bajas el texto de «Con el logo de…» pasa al lado del título, cada uno sobre su imagen, y así las imágenes casi no se achican */
+  @media (min-width: 1280px) and (max-height: 760px) {
+    #marca .section-head { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  }
+  /* escritorio: el formulario no se achica, así que en ventanas bajas su sección crece en lugar de pisar el pie */
+  @media (min-width: 1280px) {
+    #contacto { height: auto; min-height: 100vh; min-height: 100svh; }
+    #contacto > .wrap { height: auto; }
   }
   @media (max-width: 1023px) {
     #laboratorios .lab-pila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
